@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odra · Drop-in plane-wave DFT engine</title>
+  <meta name="description" content="Odra is a from-scratch plane-wave DFT engine for GPU and CPU. Run your existing pw.x inputs unchanged and get matching energies, forces, and stress in a fraction of the time.">
+  <meta name="author" content="Maciej Wajda">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A0D12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Odra">
+  <meta property="og:url" content="https://micik24.github.io/odra/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Quantum ESPRESSO inputs. Same physics. Up to 16× faster.">
+  <meta property="og:description" content="Odra is a from-scratch plane-wave DFT engine for GPU and CPU. Run your existing pw.x inputs unchanged and get matching energies, forces, and stress in a fraction of the time.">
+  <meta property="og:image" content="https://micik24.github.io/odra/assets/poster.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="QE 7.6 GPU: 17m 22s → Odra: 1m 18s (13.4×)">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path class="brand-wave" d="M2.75 12c3.1-4.6 6.2-4.6 9.25 0s6.15 4.6 9.25 0" fill="none" stroke-width="2"/>
+        </svg>
+        <span>Odra</span>
+      </a>
+      <nav class="site-nav" aria-label="Odra">
+        <a href="#demo">Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#capabilities">Workflows</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">Drop-in plane-wave DFT engine</p>
+      <h1 id="hero-title">
+        <span class="line">Quantum ESPRESSO inputs.</span>
+        <span class="line">Same physics.</span>
+        <span class="line line-accent">Up to 16× faster.</span>
+      </h1>
+      <p class="lede">Odra is a from-scratch plane-wave DFT engine for GPU and CPU. Run your existing <code>pw.x</code> inputs unchanged and get matching energies, forces, and stress in a fraction of the time.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://calendar.app.google/oKcXx3NedDji3Yuo6" target="_blank" rel="noopener">Book a 15-min call</a>
+        <a class="btn btn-secondary" href="#demo">Watch the demo</a>
+      </div>
+    </section>
+
+    <section id="demo" class="demo wrap" aria-label="Demo">
+      <figure class="player">
+        <div class="player-frame">
+          <div class="player-bar">
+            <span id="demo-title">Li₂O · 96 atoms · 300-step AIMD · NVIDIA H200</span>
+            <span class="player-result">QE 7.6 GPU: 17m 22s → Odra: 1m 18s <span class="positive">(13.4×)</span></span>
+          </div>
+          <video controls playsinline preload="metadata" poster="assets/poster.png" width="1920" height="1080" aria-labelledby="demo-title">
+            <source src="assets/odra_vs_qe_Li2O_md_H200_v2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p>Both codes ran the exact same input file on the same H200, with QE in its fastest probed setup (4 MPI ranks + MPS). Total energies stayed within 0.033 meV/atom across all 300 steps.</p>
+          <p class="demo-links">
+            <a class="text-link" href="benchmarks/Li2O_md.in" download>Download Li2O_md.in</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a class="text-link" href="benchmarks/HOW-MEASURED.txt">How it was measured</a>
+          </p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="architecture" class="section wrap" aria-labelledby="why-title">
+      <h2 id="why-title">Why Odra is faster</h2>
+      <div class="split">
+        <article class="card">
+          <h3>Built GPU-native</h3>
+          <p>Quantum ESPRESSO's GPU build is still architected around CPU workflows with selected routines offloaded to the card. Odra was written from scratch as a GPU-resident engine so wavefunctions, FFTs, and solvers stay on the GPU.</p>
+        </article>
+        <article class="card">
+          <h3>Built for modern multi-core CPUs</h3>
+          <p>QE's CPU code was designed around 1990s MPI processes passing messages across small nodes, duplicating data and requiring hand-tuned <code>-nk</code>, <code>-nd</code>, and <code>-ntg</code> flags per job. Odra runs as a single shared-memory, SIMD-batched C++ engine with no MPI overhead and no manual tuning.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section wrap" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">What Odra runs</h2>
+      <div class="card card-list card-single">
+        <ul class="list list-ready">
+          <li>SCF, NSCF, bands, relax, vc-relax, MD, and vc-MD</li>
+          <li>Norm-conserving, ultrasoft, and PAW pseudopotentials (UPF)</li>
+          <li>Collinear magnetism, plus noncollinear magnetism, <span class="nowrap">spin-orbit</span> coupling, and magnetic anisotropy (GPU)</li>
+          <li>DFT+U and DFT+U+V, <span class="nowrap">Grimme-D2</span> dispersion, and standard LDA/GGA functionals (PBE, PBEsol, revPBE, RPBE, PW91, PZ)</li>
+          <li>QE-compatible terminal output, XML, and <code>.save</code> folders for ASE, pymatgen, AiiDA, Phonopy, <code>dos.x</code>, <code>bands.x</code>, <code>projwfc.x</code>, and <code>pp.x</code></li>
+        </ul>
+        <p class="card-note">Need a specific functional, dispersion model, or custom workflow interface? Priority features are scoped directly with evaluation partners.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section wrap" aria-labelledby="contact-title">
+      <div class="contact">
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="intro">Odra is a commercial, clean-room DFT engine licensed to industrial R&amp;D teams, <span class="nowrap">AI-materials</span> labs, and scientific software platforms. Book a short call or email me what systems and hardware you are running. Free side-by-side benchmarks and NDA evaluation binaries are available once we talk.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://calendar.app.google/oKcXx3NedDji3Yuo6" target="_blank" rel="noopener">Book a 15-min call</a>
+          <a class="btn btn-secondary" href="mailto:maciejwajda01@gmail.com?subject=Odra">maciejwajda01@gmail.com</a>
+          <a class="text-link" href="https://www.linkedin.com/in/maciej-marcin-wajda/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Odra · Built by Maciej Wajda · Munich, Germany</p>
+    </div>
+  </footer>
+</body>
+</html>

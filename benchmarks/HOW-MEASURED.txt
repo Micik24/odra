@@ -1,0 +1,66 @@
+Odra vs. Quantum ESPRESSO 7.6 (GPU) — Demo Benchmark Protocol
+==============================================================
+
+Result
+------
+On one NVIDIA H200 (141 GB), the same 300-step molecular-dynamics input
+(Li2O_md.in) took:
+- Quantum ESPRESSO 7.6 (GPU, fastest probed setup): 17m 21.6s (1041.6 s)
+- Odra:                                              1m 17.9s (  77.9 s)
+- Speedup:                                           13.4x
+
+The Calculation
+---------------
+- System: Li2O, 96 atoms (32 O, 64 Li), cubic cell 9.26 A, Gamma point
+- Dynamics: Born-Oppenheimer MD (Verlet), 300 steps, dt = 40 a.u. (1.94 fs)
+- Functional: PBE
+- Pseudopotentials: SSSP efficiency 1.3
+  - O:  O.pbe-n-kjpaw_psl.0.1.UPF (PAW)
+  - Li: li_pbe_v1.4.uspp.F.UPF (ultrasoft)
+- Cutoffs: ecutwfc = 50 Ry, ecutrho = 400 Ry, conv_thr = 1.0e-9
+- Input file: Li2O_md.in (identical for both codes; set pseudo_dir to your
+  local SSSP efficiency 1.3 folder to run locally)
+
+Hardware & Protocol
+-------------------
+- Server: NVIDIA H200 141 GB, driver 575.57.08, 2x Intel Xeon Gold 6548Y+
+- GPU pinned to NUMA node 0 CPUs via taskset; checked at 49 TFLOP/s FP64
+  (698 W, 51 C) with zero thermal throttling before timing.
+- Each code ran alone on the GPU sequentially (Odra first, then QE).
+- Wall time measured from process start to process exit for all 300 steps.
+
+Quantum ESPRESSO 7.6 GPU Setup Probe (10-step probe, s per MD step)
+-------------------------------------------------------------------
+QE 7.6 compiled with NVHPC 25.5, CUDA 12.9, compute capability 9.0.
+
+  4 MPI ranks x 2 OpenMP threads (MPS) : 3.560 s/step  <-- fastest, used
+  4 MPI ranks x 4 OpenMP threads (MPS) : 3.565 s/step
+  2 MPI ranks x 8 OpenMP threads (MPS) : 4.027 s/step
+  8 MPI ranks x 2 OpenMP threads (MPS) : 4.116 s/step
+  1 MPI rank  x 12 OpenMP threads      : 4.429 s/step
+  1 MPI rank  x 8 OpenMP threads       : 4.451 s/step
+  1 MPI rank  x 16 OpenMP threads      : 4.523 s/step
+  Odra (for comparison)                : 0.251 s/step
+
+Exact Commands
+--------------
+  # QE 7.6 GPU (with nvidia-cuda-mps-control running)
+  OMP_NUM_THREADS=2 mpirun -np 4 --bind-to none pw.x -nk 1 -nd 1 -in Li2O_md.in
+
+  # Odra
+  odra -in Li2O_md.in
+
+Answer Parity (300 steps, same conv_thr = 1.0e-9)
+-------------------------------------------------
+- Max total-energy diff (first 50 steps) : 0.0013 meV/atom
+- Max total-energy diff (all 300 steps)  : 0.033 meV/atom
+- Energy conservation spread (Ekin+Etot) : 1.70 meV/atom (QE) vs 1.70 meV/atom (Odra)
+- Temperature at step 300                : 1208.1 K (QE) vs 1207.9 K (Odra)
+- Max final atom-position difference     : 0.0016 A
+- Total SCF iterations (300 steps)       : 2,974 (QE) vs 3,199 (Odra)
+- GPU board energy consumed (250ms poll) : 191 kJ (QE) vs 38 kJ (Odra)
+
+Contact
+-------
+Want to see Odra benchmarked on your own pw.x input?
+Email: maciejwajda01@gmail.com
