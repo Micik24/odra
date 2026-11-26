@@ -379,7 +379,33 @@ h3 {
   background: var(--card);
 }
 
-.card > p {
+.card-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.metric-value {
+  color: var(--accent);
+  font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.metric-positive {
+  color: var(--positive);
+}
+
+.metric-unit {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.card > p:not(.card-metric) {
   margin-top: 12px;
   color: var(--muted);
 }

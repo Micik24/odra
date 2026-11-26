@@ -85,12 +85,14 @@
       <h2 id="why-title">Why Odra is faster</h2>
       <div class="split">
         <article class="card">
+          <p class="card-metric"><span class="metric-value">Up to 16×</span> <span class="metric-unit">on GPU</span></p>
           <h3>Built GPU-native</h3>
-          <p>Quantum ESPRESSO's GPU build is still architected around CPU workflows with selected routines offloaded to the card. Odra was written from scratch as a GPU-resident engine so wavefunctions, FFTs, and solvers stay on the GPU.</p>
+          <p>12–16× faster than QE-GPU on AIMD, relaxations, and spin-orbit magnets on the same card. Written from scratch so wavefunctions, FFTs, and solvers stay GPU-resident.</p>
         </article>
         <article class="card">
+          <p class="card-metric"><span class="metric-value metric-positive">2–4×</span> <span class="metric-unit">on CPU · 10×+ spin-orbit</span></p>
           <h3>Built for modern multi-core CPUs</h3>
-          <p>QE's CPU code was designed around 1990s MPI processes passing messages across small nodes, duplicating data and requiring hand-tuned <code>-nk</code>, <code>-nd</code>, and <code>-ntg</code> flags per job. Odra runs as a single shared-memory, SIMD-batched C++ engine with no MPI overhead and no manual tuning.</p>
+          <p>Faster than expert-tuned QE (including Intel oneMKL) across supercells, liquids, slabs, and magnets. Single shared-memory, SIMD-batched C++ engine with zero MPI flags.</p>
         </article>
       </div>
     </section>
@@ -101,8 +103,8 @@
         <ul class="list list-ready">
           <li>SCF, NSCF, bands, relax, vc-relax, MD, and vc-MD</li>
           <li>Norm-conserving, ultrasoft, and PAW pseudopotentials (UPF)</li>
-          <li>Collinear magnetism, plus noncollinear magnetism, <span class="nowrap">spin-orbit</span> coupling, and magnetic anisotropy (GPU)</li>
-          <li>DFT+U and DFT+U+V, <span class="nowrap">Grimme-D2</span> dispersion, and standard LDA/GGA functionals (PBE, PBEsol, revPBE, RPBE, PW91, PZ)</li>
+          <li>Collinear magnetism, noncollinear magnetism, <span class="nowrap">spin-orbit</span> coupling, and magnetic anisotropy (GPU and CPU)</li>
+          <li>DFT+U and DFT+U+V, <span class="nowrap">Grimme-D2/D3</span> dispersion, slab dipole corrections, and standard LDA/GGA functionals (PBE, PBEsol, revPBE, RPBE, PW91, PZ)</li>
           <li>QE-compatible terminal output, XML, and <code>.save</code> folders for ASE, pymatgen, AiiDA, Phonopy, <code>dos.x</code>, <code>bands.x</code>, <code>projwfc.x</code>, and <code>pp.x</code></li>
         </ul>
         <p class="card-note">Need a specific functional, dispersion model, or custom workflow interface? Priority features are scoped directly with evaluation partners.</p>
