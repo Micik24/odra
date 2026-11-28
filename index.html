@@ -79,6 +79,30 @@
           </p>
         </figcaption>
       </figure>
+
+      <figure class="player" id="cpu-demo" style="margin-top: 2.5rem;">
+        <div class="player-frame">
+          <div class="player-bar">
+            <span id="cpu-demo-title">FePt L1₀ · 40-step spin-orbit AIMD · 32 cores (AMD EPYC 9654)</span>
+            <span class="player-result">QE 7.6 CPU (tuned): 16m 24.2s → Odra: 3m 13.7s <span class="positive">(5.1×)</span></span>
+          </div>
+          <video controls playsinline preload="metadata" poster="assets/poster_cpu.png" width="1920" height="1080" aria-labelledby="cpu-demo-title">
+            <source src="assets/odra_cpu_fept_demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <p>Both codes ran the identical input on the same 32 cores of an AMD EPYC 9654, with QE tuned to 32 MPI ranks and 16 k-point pools (zero failed layouts) and Odra run with default settings. Total energies stayed within 0.1 meV/atom across all 40 steps.</p>
+          <p class="demo-links">
+            <a class="text-link" href="benchmarks/FePt_cpu_md.in" download>Download FePt_cpu_md.in</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a class="text-link" href="benchmarks/HOW-MEASURED-CPU.txt">How it was measured</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a class="text-link" href="https://pseudopotentials.quantum-espresso.org/upf_files/Fe.rel-pbe-spn-rrkjus_psl.0.2.1.UPF" target="_blank" rel="noopener">Fe UPF</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a class="text-link" href="https://pseudopotentials.quantum-espresso.org/upf_files/Pt.rel-pbe-n-rrkjus_psl.1.0.0.UPF" target="_blank" rel="noopener">Pt UPF</a>
+          </p>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="architecture" class="section wrap" aria-labelledby="why-title">
@@ -87,12 +111,12 @@
         <article class="card">
           <p class="card-metric"><span class="metric-value">Up to 16×</span> <span class="metric-unit">on GPU</span></p>
           <h3>Built GPU-native</h3>
-          <p>12–16× faster than QE-GPU on AIMD, relaxations, and spin-orbit magnets on the same card. Written from scratch so wavefunctions, FFTs, and solvers stay GPU-resident.</p>
+          <p>9–16× faster than QE-GPU across AIMD, relaxations, and spin-orbit magnets on the same card. Written from scratch so wavefunctions, FFTs, and solvers stay GPU-resident.</p>
         </article>
         <article class="card">
-          <p class="card-metric"><span class="metric-value metric-positive">2–4×</span> <span class="metric-unit">on CPU · 10×+ spin-orbit</span></p>
+          <p class="card-metric"><span class="metric-value metric-positive">1.5–5×</span> <span class="metric-unit">on CPU</span></p>
           <h3>Built for modern multi-core CPUs</h3>
-          <p>Faster than expert-tuned QE (including Intel oneMKL) across supercells, liquids, slabs, and magnets. Single shared-memory, SIMD-batched C++ engine with zero MPI flags.</p>
+          <p>1.5–4× faster than expert-tuned QE (including Intel oneMKL) on single-socket nodes across supercells, liquids, slabs, and oxides, and ~5× on ultrasoft spin-orbit magnets (~2× norm-conserving). Single shared-memory, SIMD-batched C++ engine with zero MPI flags.</p>
         </article>
       </div>
     </section>

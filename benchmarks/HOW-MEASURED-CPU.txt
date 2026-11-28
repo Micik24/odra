@@ -1,0 +1,95 @@
+Odra vs. Quantum ESPRESSO 7.6 (CPU) — Demo Benchmark Protocol
+==============================================================
+
+Result
+------
+On 32 physical cores of an AMD EPYC 9654 (Zen 4, AVX-512), the identical
+40-step spin-orbit molecular dynamics input (FePt_cpu_md.in) took:
+- Quantum ESPRESSO 7.6 (tuned, 32 MPI ranks, 16 pools): 16m 24.2s (984.22 s, PWSCF clock)
+- Odra (single binary, default environment):             3m 13.7s (193.66 s, whole process)
+- Odra repeat run (after QE, digit-identical):           3m 10.7s (190.69 s, whole process)
+- Speedup:                                               5.08x (5.1x)
+
+The Calculation
+---------------
+- System: FePt L1_0, 1x1x2 cell (4 atoms: 2 Fe, 2 Pt), all 4 atoms displaced by hand
+  (0.09-0.13 A) with zero starting velocities, nosym = .true.
+- Physics: Noncollinear magnetism + full spin-orbit coupling (lspinorb = .true.), PBE
+- Dynamics: Born-Oppenheimer MD (Verlet), 40 steps, dt = 50 a.u. (2.42 fs, 97 fs total)
+- Pseudopotentials (unmodified official QE pslibrary files):
+  - Fe: Fe.rel-pbe-spn-rrkjus_psl.0.2.1.UPF (ultrasoft, FR)
+    URL:    https://pseudopotentials.quantum-espresso.org/upf_files/Fe.rel-pbe-spn-rrkjus_psl.0.2.1.UPF
+    SHA256: 62c1579f3a7fea26bb86a8e6baf057d158cf9652fa42147732606c9be2d102f7
+  - Pt: Pt.rel-pbe-n-rrkjus_psl.1.0.0.UPF (ultrasoft, FR)
+    URL:    https://pseudopotentials.quantum-espresso.org/upf_files/Pt.rel-pbe-n-rrkjus_psl.1.0.0.UPF
+    SHA256: 08f0e8beb8b5eb82ffee00568149fce1e62c80f8cb4f19e8993d2d9c1ebd1faa
+- Cutoffs & convergence: ecutwfc = 65 Ry, ecutrho = 800 Ry (above both UPFs' suggested 64/782 and 40/433 Ry),
+  Marzari-Vanderbilt smearing degauss = 0.02 Ry, 4x4x2 k-mesh (32 k-points), conv_thr = 1.0e-7, mixing_beta = 0.15.
+  (Both QE 7.6 and Odra hit the same SCF accuracy floor near 3e-8 Ry on this all-atom noncollinear cell.)
+- Input file: FePt_cpu_md.in (identical for both codes; set pseudo_dir to your local UPF folder).
+
+Hardware & Protocol
+-------------------
+- Machine: 48-core KVM cloud slice of an AMD EPYC 9654 (96-core Zen 4, AVX-512), 1 socket, 1 NUMA node,
+  117 GiB RAM, Ubuntu 22.04.
+- Both codes pinned to the exact same 32 cores (CPUs 0-31 via taskset), each run alone sequentially.
+- Verified hardware health before and after every timed run:
+  - FMA rate: 58.4-58.6 GFLOP/s per core (32-core memory triad 256.5 GB/s)
+  - CPU steal: 0.007% in both runs; cgroup throttled periods: 0 in every timed run
+- QE timing = QE's own printed PWSCF wall clock (excluding mpirun startup of 1.95 s).
+- Odra timing = whole process wall time from launch to exit (startup, parsing, and file I/O included).
+
+Quantum ESPRESSO 7.6 Layout Probe (32 cores, zero failed layouts)
+-----------------------------------------------------------------
+QE 7.6 (conda-forge Open MPI 5.0.11, OpenBLAS 0.3.34, FFTW 3.3.11, ELPA 2026.02).
+17 rank/pool layouts restarted from one converged density agreed within 1e-8 Ry, and 6 layouts
+converged from scratch agreed within 6e-8 Ry (zero failed layouts).
+5-step MD timings on cores 0-31 (OMP_NUM_THREADS=1):
+
+  32 ranks x 1 thread, 16 pools (-nk 16 -nd 1) : 91.60 s (1.92 s/iter, steps 2-5) <-- lowest cost/iter, used
+  32 ranks x 1 thread, 32 pools (-nk 32 -nd 1) : 90.78 s (1.99 s/iter, steps 2-5)
+  32 ranks x 1 thread,  4 pools (-nk  4 -nd 1) : 91.39 s (2.01 s/iter, steps 2-5)
+  32 ranks x 1 thread,  8 pools (-nk  8 -nd 1) : 92.23 s (1.93 s/iter, steps 2-5)
+  32 ranks x 1 thread,  1 pool  (plain mpirun) : 97.58 s vs 9.4 s Odra over first 2 steps (~10x slower)
+  16 ranks x 2 threads / 8 ranks x 4 threads   : 1.5x-3.5x slower than 1 thread/rank
+  QE second_order pot/wfc extrapolation (5 st) : 102.89 s vs 91.60 s default (12% slower; defaults kept)
+
+Exact Commands
+--------------
+  # QE 7.6 (tuned)
+  OMP_NUM_THREADS=1 taskset -c 0-31 mpirun -np 32 --map-by slot:PE=1 --bind-to core \
+      pw.x -nk 16 -nd 1 -in FePt_cpu_md.in
+
+  # Odra (clean environment: PATH, HOME, TERM only; zero MPI or Odra flags)
+  taskset -c 0-31 odra -in FePt_cpu_md.in
+
+Answer Parity (40 steps, conv_thr = 1.0e-7)
+-------------------------------------------
+- Max total-energy diff (all 40 steps)   : 0.090 meV/atom (0.003 meV/atom at step 40; total swing 38.9 meV/atom)
+- Force diff (all 40 steps)              : max 20.4 meV/A, median 4.8 meV/A (conv_thr = 1e-7 SCF noise)
+- Temperature diff (all 40 steps)        : max 1.70 K; peak 401.41 K (QE) vs 402.38 K (Odra)
+- Total magnetization                    : (0, 0, 6.71) Bohr mag/cell in both (abs mag 7.02-7.03 in both)
+- Energy conservation spread (Ekin+Etot) : 0.553 meV/atom (QE) vs 0.580 meV/atom (Odra)
+- Total SCF iterations (40 steps)        : 515 (QE) vs 502 (Odra)
+- Yardstick (first 15 steps, QE 16 pools vs QE 4 pools):
+    QE vs QE   : max |dE| = 0.036 meV/atom, max |dF| = 13.3 meV/A, max |dT| = 0.73 K
+    Odra vs QE : max |dE| = 0.027 meV/atom, max |dF| = 14.1 meV/A, max |dT| = 1.13 K
+  (At conv_thr = 1e-7, Odra matches QE to within QE's own layout-to-layout precision.)
+
+Same-Machine 32-Core Comparison (32 cores of AMD EPYC 9654, same Odra binary vs tuned QE 7.6)
+---------------------------------------------------------------------------------------------
+  FePt L1_0 spin-orbit AIMD (40 steps, USPP) : 984.22 s -> 193.66 s  (5.08x)
+  FePt L1_0 spin-orbit SCF  (12 k, USPP)     :   7.87 s ->   1.71 s  (4.59x)
+  Rutile TiO2 SCF           (oxide)          :   6.83 s ->   2.48 s  (2.76x)
+  Al(111)+Cl slab + dipole  (metal slab)     :   2.86 s ->   1.21 s  (2.36x)
+  EC liquid + D3(BJ) SCF    (40 atoms, G)    :   3.73 s ->   1.78 s  (2.10x)
+  MgO-215 + vacancy SCF     (215 atoms, G)   :  65.17 s ->  31.42 s  (2.07x)
+  Li2O-96 SCF               (96 atoms, G)    :   9.31 s ->   5.26 s  (1.77x)
+
+Note: On norm-conserving PseudoDojo FR FePt (no augmentation charges), the same Odra binary
+runs 2.19x faster than tuned QE on 40-step MD (540.3 s -> 247.1 s, max |dE| = 0.0005 meV/atom).
+
+Contact
+-------
+Want to see Odra benchmarked on your own pw.x input or try an evaluation binary?
+Email: maciejwajda01@gmail.com
