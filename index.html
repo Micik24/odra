@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Odra · Drop-in plane-wave DFT engine</title>
-  <meta name="description" content="From-scratch drop-in for Quantum ESPRESSO pw.x. Unchanged inputs, matching physics: up to 16× faster on GPU, 1.5–5× on CPU.">
+  <meta name="description" content="From-scratch drop-in for Quantum ESPRESSO pw.x. Unchanged inputs, matching physics: up to 16× faster on GPU, 2–13× on CPU.">
   <meta name="author" content="Maciej Wajda">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0A0D12">
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://micik24.github.io/odra/">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Quantum ESPRESSO inputs. Same physics. Up to 16× faster.">
-  <meta property="og:description" content="From-scratch drop-in for pw.x. Unchanged inputs, matching physics: up to 16× on GPU, 1.5–5× on CPU.">
+  <meta property="og:description" content="From-scratch drop-in for pw.x. Unchanged inputs, matching physics: up to 16× on GPU, 2–13× on CPU.">
   <meta property="og:image" content="https://micik24.github.io/odra/assets/poster.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1920">
@@ -52,7 +52,7 @@
         <span class="line">Same physics.</span>
         <span class="line line-accent">Up to 16× faster.</span>
       </h1>
-      <p class="lede">From-scratch <code>pw.x</code> replacement for GPU and CPU. Unchanged inputs and <code>.save</code> outputs: up to 16× faster on GPU, 1.5–5× on CPU.</p>
+      <p class="lede">From-scratch <code>pw.x</code> replacement for GPU and CPU. Unchanged inputs and <code>.save</code> outputs: up to 16× faster on GPU, 2–13× on CPU.</p>
       <div class="actions">
         <a class="btn btn-gpu" href="#gpu-demo"><span class="dot dot-gpu" aria-hidden="true"></span>GPU demo <span class="btn-stat">13.4×</span></a>
         <a class="btn btn-cpu" href="#cpu-demo"><span class="dot dot-cpu" aria-hidden="true"></span>CPU demo <span class="btn-stat">5.1×</span></a>
@@ -131,9 +131,9 @@
           <p>9–16× faster than QE-GPU across AIMD, relaxations, and magnets. Wavefunctions, FFTs, and solvers stay GPU-resident.</p>
         </article>
         <article class="card">
-          <p class="card-metric"><span class="metric-value metric-positive">1.5–5×</span> <span class="metric-unit">CPU</span></p>
+          <p class="card-metric"><span class="metric-value metric-positive">2–13×</span> <span class="metric-unit">CPU</span></p>
           <h3>Multi-core CPU engine</h3>
-          <p>1.5–4× vs tuned QE (incl. Intel oneMKL) on single-socket nodes; ~5× on ultrasoft spin-orbit (~2× norm-conserving). Single binary, zero MPI flags.</p>
+          <p>2–4× vs tuned QE on standard PBE workloads; ~5× on ultrasoft spin-orbit; 9–13× on PAW hybrid functionals (HSE06). Single binary, zero MPI flags.</p>
         </article>
       </div>
     </section>
@@ -145,7 +145,7 @@
           <li>SCF, NSCF, bands, relax, vc-relax, MD, and vc-MD</li>
           <li>Norm-conserving, ultrasoft, and PAW pseudopotentials (UPF)</li>
           <li>Collinear, noncollinear, <span class="nowrap">spin-orbit</span> coupling, and MAE (GPU and CPU)</li>
-          <li>DFT+U / U+V, <span class="nowrap">Grimme-D2/D3</span>, slab dipole corrections, LDA/GGA (PBE, PBEsol, revPBE, RPBE, PW91, PZ)</li>
+          <li>DFT+U / U+V, <span class="nowrap">Grimme-D2/D3</span>, slab dipole corrections, LDA/GGA (PBE, PBEsol, revPBE, RPBE, PW91, PZ), hybrids (PBE0, HSE06, B3LYP on CPU)</li>
           <li>QE-compatible stdout, XML, and <code>.save</code> folders for ASE, pymatgen, AiiDA, Phonopy, <code>ph.x</code>, <code>dos.x</code>, <code>projwfc.x</code>, <code>pp.x</code></li>
         </ul>
       </div>
