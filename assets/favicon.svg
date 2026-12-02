@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Odra">
-  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="#11161E" stroke="#1F2835"/>
-  <circle cx="16" cy="16" r="9.25" fill="none" stroke="#F2F5F8" stroke-width="2.5"/>
-  <path d="M6.75 16c3.1-4.6 6.2-4.6 9.25 0s6.15 4.6 9.25 0" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#111317" stroke="#2B3039"/>
+  <circle cx="16" cy="16" r="9.25" fill="none" stroke="#F8F7F3" stroke-width="2.5"/>
+  <path d="M6.75 16c3.1-4.6 6.2-4.6 9.25 0s6.15 4.6 9.25 0" fill="none" stroke="#93B2E2" stroke-width="2.5"/>
 </svg>

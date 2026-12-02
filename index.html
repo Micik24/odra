@@ -3,29 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Odra · Drop-in plane-wave DFT engine</title>
-  <meta name="description" content="From-scratch drop-in for Quantum ESPRESSO pw.x. Unchanged inputs, matching physics: up to 16× faster on GPU, 2–13× on CPU.">
+  <title>Odra · Plane-wave DFT, rebuilt for modern hardware</title>
+  <meta name="description" content="Odra is a clean-room plane-wave DFT engine. It runs Quantum ESPRESSO pw.x inputs unchanged, with matching physics, on NVIDIA GPUs and multi-core CPUs, as a standalone binary or an embeddable C/Fortran library.">
   <meta name="author" content="Maciej Wajda">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0A0D12">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F8F7F3">
+  <link rel="canonical" href="https://micik24.github.io/odra/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Odra">
   <meta property="og:url" content="https://micik24.github.io/odra/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Quantum ESPRESSO inputs. Same physics. Up to 16× faster.">
-  <meta property="og:description" content="From-scratch drop-in for pw.x. Unchanged inputs, matching physics: up to 16× on GPU, 2–13× on CPU.">
+  <meta property="og:title" content="Odra · Plane-wave DFT, rebuilt for modern hardware">
+  <meta property="og:description" content="Runs Quantum ESPRESSO pw.x inputs unchanged, with matching physics, on NVIDIA GPUs and multi-core CPUs. Standalone binary or embeddable C/Fortran library.">
   <meta property="og:image" content="https://micik24.github.io/odra/assets/poster.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
-  <meta property="og:image:alt" content="QE 7.6 GPU: 17m 22s → Odra: 1m 18s (13.4×)">
+  <meta property="og:image:alt" content="Quantum ESPRESSO 7.6 and Odra running the same Li₂O molecular-dynamics input on one NVIDIA H200.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Odra · Plane-wave DFT, rebuilt for modern hardware">
+  <meta name="twitter:description" content="Runs Quantum ESPRESSO pw.x inputs unchanged, with matching physics, on NVIDIA GPUs and multi-core CPUs.">
+  <meta name="twitter:image" content="https://micik24.github.io/odra/assets/poster.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="#top">
@@ -33,139 +42,182 @@
           <circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="2"/>
           <path class="brand-wave" d="M2.75 12c3.1-4.6 6.2-4.6 9.25 0s6.15 4.6 9.25 0" fill="none" stroke-width="2"/>
         </svg>
-        <span>Odra</span>
+        <span class="brand-name">Odra</span>
       </a>
-      <nav class="site-nav" aria-label="Odra">
-        <a href="#gpu-demo">GPU</a>
-        <a href="#cpu-demo">CPU</a>
-        <a href="#capabilities">Workflows</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#demos">Demos</a>
+        <a href="#capabilities">Capabilities</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow">Drop-in Quantum ESPRESSO pw.x engine</p>
-      <h1 id="hero-title">
-        <span class="line">Same QE inputs.</span>
-        <span class="line">Same physics.</span>
-        <span class="line line-accent">Up to 16× faster.</span>
-      </h1>
-      <p class="lede">From-scratch <code>pw.x</code> replacement for GPU and CPU. Unchanged inputs and <code>.save</code> outputs: up to 16× faster on GPU, 2–13× on CPU.</p>
-      <div class="actions">
-        <a class="btn btn-gpu" href="#gpu-demo"><span class="dot dot-gpu" aria-hidden="true"></span>GPU demo <span class="btn-stat">13.4×</span></a>
-        <a class="btn btn-cpu" href="#cpu-demo"><span class="dot dot-cpu" aria-hidden="true"></span>CPU demo <span class="btn-stat">5.1×</span></a>
-        <a class="btn btn-primary" href="https://calendar.app.google/oKcXx3NedDji3Yuo6" target="_blank" rel="noopener">Book a 15-min call</a>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title"><span class="nowrap">Plane-wave DFT,</span> rebuilt for modern hardware.</h1>
+        <p class="lede">Odra runs Quantum ESPRESSO inputs unchanged with matching physics, accelerating plane-wave DFT on NVIDIA GPUs and <span class="nowrap">multi-core</span> CPUs.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://calendar.app.google/oKcXx3NedDji3Yuo6" target="_blank" rel="noopener">Book a 15-min call</a>
+          <p class="jump">
+            <a class="link" href="#gpu-demo">GPU demo<span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="link" href="#cpu-demo">CPU demo<span class="arrow" aria-hidden="true">↓</span></a>
+          </p>
+        </div>
+
+        <dl class="facts" aria-label="Odra at a glance">
+          <div class="fact">
+            <dt>Compatibility</dt>
+            <dd>Unchanged Quantum ESPRESSO inputs and <span class="nowrap">QE-format</span> <code>.save</code> output</dd>
+          </div>
+          <div class="fact">
+            <dt>Hardware</dt>
+            <dd>NVIDIA GPUs (CUDA) and <span class="nowrap">multi-core</span> CPUs (Linux, Windows)</dd>
+          </div>
+          <div class="fact">
+            <dt>Interface</dt>
+            <dd>Standalone CLI or native C/Fortran library (<code>libodra</code>)</dd>
+          </div>
+          <div class="fact">
+            <dt>License</dt>
+            <dd>Clean-room commercial engine with no GPL code</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section id="demo" class="demo wrap" aria-label="Demos">
-      <div class="demo-stack">
-        <figure class="player" id="gpu-demo">
-          <div class="player-head">
-            <div class="player-head-left">
-              <span class="badge badge-gpu">GPU</span>
-              <span class="player-hw" id="gpu-demo-title">NVIDIA H200 · Li₂O 96-atom AIMD</span>
-            </div>
-            <span class="player-speed player-speed-gpu">13.4× faster</span>
-          </div>
-          <div class="player-frame is-gpu">
-            <div class="player-bar">
-              <span>300-step AIMD · PBE · same H200</span>
-              <span class="player-result">QE 7.6 GPU: 17m 22s → Odra: 1m 18s <span class="accent">(13.4×)</span></span>
-            </div>
-            <video controls playsinline preload="metadata" poster="assets/poster.png" width="1920" height="1080" aria-labelledby="gpu-demo-title">
-              <source src="assets/odra_vs_qe_Li2O_md_H200_v2.mp4" type="video/mp4">
-            </video>
-          </div>
-          <figcaption>
-            <p>Tuned QE 7.6 (4 MPI ranks + MPS) vs default Odra. Energies within 0.033 meV/atom across all 300 steps.</p>
-            <p class="demo-links">
-              <a class="text-link" href="benchmarks/Li2O_md.in" download>Li2O_md.in</a>
-              <span class="sep" aria-hidden="true">·</span>
-              <a class="text-link" href="benchmarks/HOW-MEASURED.txt">Protocol</a>
-            </p>
-          </figcaption>
-        </figure>
+    <section id="demos" class="section" aria-labelledby="demos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="demos-title">Demonstrations</h2>
+          <p class="section-intro">Both recordings run an unchanged input through tuned Quantum ESPRESSO 7.6 and Odra on the same machine.</p>
+        </div>
 
-        <figure class="player" id="cpu-demo">
-          <div class="player-head">
-            <div class="player-head-left">
-              <span class="badge badge-cpu">CPU</span>
-              <span class="player-hw" id="cpu-demo-title">AMD EPYC 9654 (32 cores) · FePt spin-orbit AIMD</span>
+        <div class="demos">
+          <figure class="demo" id="gpu-demo">
+            <figcaption class="demo-head">
+              <span class="demo-kind">GPU</span>
+              <span class="demo-title" id="gpu-demo-title"><span class="nowrap">NVIDIA H200</span><span class="mid" aria-hidden="true">·</span><span class="nowrap">Li<sub>2</sub>O 96-atom AIMD</span></span>
+              <span class="demo-readout">13.4×<span class="visually-hidden"> faster than Quantum ESPRESSO 7.6</span></span>
+            </figcaption>
+            <div class="screen">
+              <video controls playsinline preload="metadata" poster="assets/poster.png" width="1920" height="1080" aria-labelledby="gpu-demo-title">
+                <source src="assets/odra_vs_qe_Li2O_md_H200_v2.mp4" type="video/mp4">
+                <a href="assets/odra_vs_qe_Li2O_md_H200_v2.mp4">Download the GPU recording</a>
+              </video>
             </div>
-            <span class="player-speed player-speed-cpu">5.1× faster</span>
-          </div>
-          <div class="player-frame is-cpu">
-            <div class="player-bar">
-              <span>40-step spin-orbit AIMD · PBE USPP · same 32 cores</span>
-              <span class="player-result">QE 7.6 CPU (tuned): 16m 24.2s → Odra: 3m 13.7s <span class="positive">(5.1×)</span></span>
+            <ul class="demo-files" aria-label="GPU benchmark files">
+              <li><a class="link" href="benchmarks/Li2O_md.in" download><code>Li2O_md.in</code></a></li>
+              <li><a class="link" href="benchmarks/HOW-MEASURED.txt">Benchmark notes</a></li>
+            </ul>
+          </figure>
+
+          <figure class="demo" id="cpu-demo">
+            <figcaption class="demo-head">
+              <span class="demo-kind">CPU</span>
+              <span class="demo-title" id="cpu-demo-title"><span class="nowrap">AMD EPYC 9654 (32 cores)</span><span class="mid" aria-hidden="true">·</span><span class="nowrap">FePt spin-orbit AIMD</span></span>
+              <span class="demo-readout">5.1×<span class="visually-hidden"> faster than Quantum ESPRESSO 7.6</span></span>
+            </figcaption>
+            <div class="screen">
+              <video controls playsinline preload="metadata" poster="assets/poster_cpu.png" width="1920" height="1080" aria-labelledby="cpu-demo-title">
+                <source src="assets/odra_cpu_fept_demo.mp4" type="video/mp4">
+                <a href="assets/odra_cpu_fept_demo.mp4">Download the CPU recording</a>
+              </video>
             </div>
-            <video controls playsinline preload="metadata" poster="assets/poster_cpu.png" width="1920" height="1080" aria-labelledby="cpu-demo-title">
-              <source src="assets/odra_cpu_fept_demo.mp4" type="video/mp4">
-            </video>
-          </div>
-          <figcaption>
-            <p>Tuned QE 7.6 (32 MPI ranks, 16 pools) vs default Odra. Energies within 0.1 meV/atom across all 40 steps.</p>
-            <p class="demo-links">
-              <a class="text-link" href="benchmarks/FePt_cpu_md.in" download>FePt_cpu_md.in</a>
-              <span class="sep" aria-hidden="true">·</span>
-              <a class="text-link" href="benchmarks/HOW-MEASURED-CPU.txt">Protocol</a>
-              <span class="sep" aria-hidden="true">·</span>
-              <a class="text-link" href="https://pseudopotentials.quantum-espresso.org/upf_files/Fe.rel-pbe-spn-rrkjus_psl.0.2.1.UPF" target="_blank" rel="noopener">Fe UPF</a>
-              <span class="sep" aria-hidden="true">·</span>
-              <a class="text-link" href="https://pseudopotentials.quantum-espresso.org/upf_files/Pt.rel-pbe-n-rrkjus_psl.1.0.0.UPF" target="_blank" rel="noopener">Pt UPF</a>
-            </p>
-          </figcaption>
-        </figure>
+            <ul class="demo-files" aria-label="CPU benchmark files">
+              <li><a class="link" href="benchmarks/FePt_cpu_md.in" download><code>FePt_cpu_md.in</code></a></li>
+              <li><a class="link" href="benchmarks/HOW-MEASURED-CPU.txt">Benchmark notes</a></li>
+              <li><a class="link" href="https://pseudopotentials.quantum-espresso.org/upf_files/Fe.rel-pbe-spn-rrkjus_psl.0.2.1.UPF" target="_blank" rel="noopener">Fe UPF</a></li>
+              <li><a class="link" href="https://pseudopotentials.quantum-espresso.org/upf_files/Pt.rel-pbe-n-rrkjus_psl.1.0.0.UPF" target="_blank" rel="noopener">Pt UPF</a></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="architecture" class="section wrap" aria-labelledby="why-title">
-      <h2 id="why-title">GPU &amp; CPU</h2>
-      <div class="split">
-        <article class="card">
-          <p class="card-metric"><span class="metric-value">Up to 16×</span> <span class="metric-unit">GPU</span></p>
-          <h3>GPU-native engine</h3>
-          <p>9–16× faster than QE-GPU across AIMD, relaxations, and magnets. Wavefunctions, FFTs, and solvers stay GPU-resident.</p>
-        </article>
-        <article class="card">
-          <p class="card-metric"><span class="metric-value metric-positive">2–13×</span> <span class="metric-unit">CPU</span></p>
-          <h3>Multi-core CPU engine</h3>
-          <p>2–4× vs tuned QE on standard PBE workloads; ~5× on ultrasoft spin-orbit; 9–13× on PAW hybrid functionals (HSE06). Single binary, zero MPI flags.</p>
-        </article>
+    <section id="capabilities" class="section" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="capabilities-title">Capabilities</h2>
+          <p class="section-intro">Plane-wave DFT workflows, functionals, and post-processing supported out of the box.</p>
+        </div>
+
+        <ol class="spec">
+          <li class="spec-item">
+            <span class="spec-index" aria-hidden="true">01</span>
+            <div class="spec-body">
+              <h3>Drop-in QE compatibility</h3>
+              <ul class="spec-lines">
+                <li><b>Input.</b> Standard <code>pw.x</code> input files with norm-conserving, ultrasoft, and PAW pseudopotentials (UPF).</li>
+                <li><b>Output.</b> QE-compatible stdout, XML, and <code>.save</code> directories.</li>
+                <li><b>Tools.</b> Works with ASE, pymatgen, AiiDA, Phonopy, <code>ph.x</code>, <code>dos.x</code>, <code>projwfc.x</code>, and <code>pp.x</code>.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="spec-item">
+            <span class="spec-index" aria-hidden="true">02</span>
+            <div class="spec-body">
+              <h3>Electronic structure &amp; surfaces</h3>
+              <ul class="spec-lines">
+                <li><b>Calculations.</b> SCF, NSCF, bands, relax, <span class="nowrap">vc-relax</span>, AIMD, and <span class="nowrap">vc-MD</span>.</li>
+                <li><b>Magnetism.</b> Collinear, noncollinear, and spin-orbit, including magnetic anisotropy (MAE).</li>
+                <li><b>Hubbard &amp; slabs.</b> DFT+U and U+V; self-consistent dipole corrections.</li>
+                <li><b>Analysis.</b> Tetrahedron occupations, <span class="nowrap">built-in</span> DOS/PDOS, and work functions.</li>
+                <li><b>Charged &amp; 2D.</b> Charged cells with Makov-Payne and Martyna-Tuckerman corrections, 2D Coulomb cutoff, and ESM.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="spec-item">
+            <span class="spec-index" aria-hidden="true">03</span>
+            <div class="spec-body">
+              <h3>Functionals &amp; dispersion</h3>
+              <ul class="spec-lines">
+                <li><b>Semilocal.</b> LDA and GGA (PZ, PBE, PBEsol, revPBE, RPBE, PW91) plus libxc LDA and GGA functionals.</li>
+                <li><b>Meta-GGA.</b> SCAN and r²SCAN.</li>
+                <li><b>Hybrids.</b> PBE0, HSE06, and B3LYP, with analytic forces and relaxations for norm-conserving, ultrasoft, and PAW pseudopotentials.</li>
+                <li><b>Dispersion.</b> Grimme-D2 and D3, vdW-DF, and rVV10.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="spec-item">
+            <span class="spec-index" aria-hidden="true">04</span>
+            <div class="spec-body">
+              <h3>Integration &amp; licensing</h3>
+              <ul class="spec-lines">
+                <li><b>Backends.</b> CUDA on NVIDIA GPUs; OpenMP on <span class="nowrap">multi-core</span> CPUs under Linux and Windows.</li>
+                <li><b>Launch.</b> <code>odra -in job.in</code>, as with <code>pw.x</code>. Existing <code>mpirun</code> and <code>srun</code> scripts run unchanged, with no parallel flags to tune.</li>
+                <li><b>Library.</b> Native C and Fortran API (<code>libodra</code>), with no Python required.</li>
+                <li><b>Licensing.</b> Clean-room implementation with no GPL code.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <p class="spec-note">Validated against Quantum ESPRESSO’s own test suite. Unsupported options stop the run with an error that names them.</p>
       </div>
     </section>
 
-    <section id="capabilities" class="section wrap" aria-labelledby="capabilities-title">
-      <h2 id="capabilities-title">What Odra runs</h2>
-      <div class="card card-list card-single">
-        <ul class="list list-ready">
-          <li>SCF, NSCF, bands, relax, vc-relax, MD, and vc-MD</li>
-          <li>Norm-conserving, ultrasoft, and PAW pseudopotentials (UPF)</li>
-          <li>Collinear, noncollinear, <span class="nowrap">spin-orbit</span> coupling, and MAE (GPU and CPU)</li>
-          <li>DFT+U / U+V, <span class="nowrap">Grimme-D2/D3</span>, slab dipole corrections, LDA/GGA (PBE, PBEsol, revPBE, RPBE, PW91, PZ), hybrids (PBE0, HSE06, B3LYP on CPU)</li>
-          <li>QE-compatible stdout, XML, and <code>.save</code> folders for ASE, pymatgen, AiiDA, Phonopy, <code>ph.x</code>, <code>dos.x</code>, <code>projwfc.x</code>, <code>pp.x</code></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" class="section wrap" aria-labelledby="contact-title">
-      <div class="contact">
-        <h2 id="contact-title">Try it on your inputs</h2>
-        <p class="intro">Commercial, clean-room DFT engine for industrial R&amp;D teams, <span class="nowrap">AI-materials</span> labs, and software platforms. Free side-by-side benchmarks and evaluation binaries available.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://calendar.app.google/oKcXx3NedDji3Yuo6" target="_blank" rel="noopener">Book a 15-min call</a>
-          <a class="btn btn-secondary" href="mailto:maciejwajda01@gmail.com?subject=Odra">maciejwajda01@gmail.com</a>
-          <a class="text-link" href="https://www.linkedin.com/in/maciej-marcin-wajda/" target="_blank" rel="noopener">LinkedIn</a>
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="contact-title">Evaluate Odra</h2>
+          <div class="contact-body">
+            <p class="section-intro">Commercial licensing and 30-day evaluation binaries are available for industrial R&amp;D teams, AI-materials labs, and scientific software platforms.</p>
+            <div class="contact-actions">
+              <a class="btn" href="https://calendar.app.google/oKcXx3NedDji3Yuo6" target="_blank" rel="noopener">Book a 15-min call</a>
+              <p class="contact-links">
+                <a class="link" href="mailto:maciejwajda01@gmail.com?subject=Odra">maciejwajda01@gmail.com</a>
+                <a class="link" href="https://www.linkedin.com/in/maciej-marcin-wajda/" target="_blank" rel="noopener">LinkedIn</a>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap footer-row">
       <p>Odra · Maciej Wajda · Munich</p>
     </div>
   </footer>
